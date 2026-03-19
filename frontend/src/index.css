@@ -1,0 +1,46 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  background: linear-gradient(135deg, #5f9cff, #8f6bff);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.5s ease;
+}
+
+* {
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+
+code {
+  font-family: Consolas, Monaco, monospace;
+  background: #f2f2f2;
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+/* Scrollbar styling for textarea/output */
+textarea::-webkit-scrollbar,
+.output::-webkit-scrollbar {
+  width: 8px;
+}
+
+textarea::-webkit-scrollbar-thumb,
+.output::-webkit-scrollbar-thumb {
+  background: #4CAF50;
+  border-radius: 4px;
+}
+
+textarea::-webkit-scrollbar-track,
+.output::-webkit-scrollbar-track {
+  background: #e6e6e6;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  body {
+    padding: 20px;
+  }
+}
