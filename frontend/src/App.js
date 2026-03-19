@@ -6,7 +6,7 @@ import "./App.css";
 // ----------------------
 function parseGrammar(input) {
   const lines = input
-    .split("\n")
+    .split(/\r?\n/) // FIXED (handles Windows/Linux)
     .map((line) => line.trim())
     .filter(Boolean);
 
@@ -22,7 +22,7 @@ function parseGrammar(input) {
     productions[lhs] = rhs.split("|").map((prod) =>
       prod
         .trim()
-        .split(/\s+/) // split by spaces
+        .split(/\s+/)
         .filter(Boolean)
     );
   });
@@ -50,7 +50,7 @@ function computeFirst(productions) {
         let allEpsilon = true;
 
         for (let symbol of prod) {
-          // If epsilon
+          // ε case
           if (symbol === "ε") {
             if (!first[nt].has("ε")) {
               first[nt].add("ε");
@@ -70,8 +70,8 @@ function computeFirst(productions) {
             break;
           }
 
-          // Non-terminal: add FIRST(symbol) except ε
-          for (let s of first[symbol]) {
+          // Non-terminal
+          for (let s of first[symbol] || []) {
             if (s !== "ε" && !first[nt].has(s)) {
               first[nt].add(s);
               changed = true;
@@ -107,6 +107,7 @@ function computeFollow(productions, first) {
     follow[nt] = new Set();
   });
 
+  // Start symbol
   const startSymbol = Object.keys(productions)[0];
   follow[startSymbol].add("$");
 
@@ -120,7 +121,7 @@ function computeFollow(productions, first) {
         for (let i = 0; i < prod.length; i++) {
           const symbol = prod[i];
 
-          // Skip terminals and ε
+          // Skip terminals
           if (!productions[symbol]) continue;
 
           const nextSymbols = prod.slice(i + 1);
@@ -128,24 +129,29 @@ function computeFollow(productions, first) {
           let allEpsilon = true;
 
           if (nextSymbols.length === 0) {
+            // Add FOLLOW of LHS
             const sizeBefore = follow[symbol].size;
+
             for (let f of follow[nt]) {
               follow[symbol].add(f);
             }
+
             if (follow[symbol].size > sizeBefore) changed = true;
           } else {
+            // Process next symbols
             for (let next of nextSymbols) {
-              if (next === "ε") continue;
-
               if (productions[next]) {
+                // Non-terminal
                 for (let f of first[next]) {
                   if (f !== "ε") tempSet.add(f);
                 }
+
                 if (!first[next].has("ε")) {
                   allEpsilon = false;
                   break;
                 }
               } else {
+                // Terminal
                 tempSet.add(next);
                 allEpsilon = false;
                 break;
@@ -153,10 +159,13 @@ function computeFollow(productions, first) {
             }
 
             const sizeBefore = follow[symbol].size;
+
+            // Add FIRST(nextSymbols)
             for (let f of tempSet) {
               follow[symbol].add(f);
             }
 
+            // If all derive ε → add FOLLOW(LHS)
             if (allEpsilon) {
               for (let f of follow[nt]) {
                 follow[symbol].add(f);
@@ -223,7 +232,7 @@ F -> ( E ) | id`}
             <h2>FIRST</h2>
             {Object.entries(result.first).map(([key, val]) => (
               <p key={key}>
-                FIRST({key}) = {`{ ${[...val].join(", ")} }`}
+                FIRST({key}) = {`{ ${[...val].sort().join(", ")} }`}
               </p>
             ))}
           </div>
@@ -232,7 +241,7 @@ F -> ( E ) | id`}
             <h2>FOLLOW</h2>
             {Object.entries(result.follow).map(([key, val]) => (
               <p key={key}>
-                FOLLOW({key}) = {`{ ${[...val].join(", ")} }`}
+                FOLLOW({key}) = {`{ ${[...val].sort().join(", ")} }`}
               </p>
             ))}
           </div>
@@ -240,7 +249,7 @@ F -> ( E ) | id`}
           <div>
             <h3>Note:</h3>
             <p>✔ Only CFG is accepted</p>
-            <p>✔ Use spaces between symbols (e.g., E -> T E')</p>
+            <p>✔ Use spaces between symbols (e.g., E → T E')</p>
             <p>✔ Use ε for epsilon</p>
           </div>
         </div>
