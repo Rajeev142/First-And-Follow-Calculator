@@ -88,7 +88,7 @@ FIRST-FOLLOW-Calculator/
 **1. Clone the repository**
 
 ```bash
-git clone https://github.com/your-username/FIRST-FOLLOW-Calculator.git
+git clone https://github.com/Rajeev142/First-And-Follow-Calculator.git
 ```
 
 **2. Navigate to the project directory**
