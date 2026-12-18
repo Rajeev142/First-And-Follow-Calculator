@@ -1,23 +1,30 @@
 # FIRST & FOLLOW Calculator
 
-A React-based web application designed to calculate FIRST and FOLLOW sets for Context-Free Grammars (CFGs).
+A simple, interactive, and efficient web-based tool built with React.js to calculate **FIRST and FOLLOW sets of Context-Free Grammars (CFGs)**.
 
-This tool simplifies compiler design concepts by allowing students to enter grammar productions and automatically generate their corresponding FIRST and FOLLOW sets.
+The application automates the computation of FIRST and FOLLOW sets, helping Computer Science students understand and practice fundamental concepts of Compiler Design and Syntax Analysis without performing repetitive manual calculations.
+
+## Overview
+
+In Compiler Design, FIRST and FOLLOW sets play an important role in constructing predictive parsing tables and designing LL(1) parsers.
+
+This application makes the process easier by allowing users to enter grammar productions and instantly obtain the corresponding FIRST and FOLLOW sets in a structured and readable format.
 
 ## Features
 
-- Enter Context-Free Grammar (CFG) productions.
-- Automatically parse grammar rules.
-- Calculate FIRST sets for all non-terminals.
-- Calculate FOLLOW sets for all non-terminals.
-- Supports multiple production alternatives using `|`.
-- Supports epsilon (ε) productions.
-- Supports terminal and non-terminal symbols.
-- Handles Windows and Linux line breaks.
-- Displays FIRST and FOLLOW results in a structured layout.
-- Simple and interactive user interface.
+- **Automatic FIRST Set Calculation:** Computes FIRST sets for all non-terminals.
+- **Automatic FOLLOW Set Calculation:** Determines FOLLOW sets using grammar dependencies.
+- **CFG Grammar Parsing:** Parses user-defined Context-Free Grammar productions.
+- **Multiple Production Alternatives:** Supports multiple alternatives using the `|` operator.
+- **Epsilon Production Support:** Handles epsilon (`ε`) productions.
+- **Terminal & Non-Terminal Support:** Processes different grammar symbols.
+- **Cross-Platform Line Handling:** Supports both Windows and Linux line breaks.
+- **Interactive Interface:** Provides a clean and user-friendly experience.
+- **Structured Results:** Displays FIRST and FOLLOW sets separately for easy understanding.
 
 ## Example Grammar
+
+Enter the following grammar into the application:
 
 ```text
 E -> T E'
@@ -27,7 +34,7 @@ T' -> * F T' | ε
 F -> ( E ) | id
 ```
 
-## Example Output
+## Sample Output
 
 **FIRST Sets**
 
@@ -49,22 +56,26 @@ FOLLOW(T') = { +, $, ) }
 FOLLOW(F)  = { *, +, $, ) }
 ```
 
-## Rules for Entering Grammar
+## Grammar Input Guidelines
 
-- Use `->` to define production rules.
-- Use `|` to separate multiple productions.
-- Use `ε` to represent epsilon.
-- Write each production on a separate line.
-- Use spaces between grammar symbols.
-- The first production's left-hand side is treated as the start symbol.
-- The application is designed for Context-Free Grammars (CFGs).
+Follow these rules while entering grammar productions:
+
+1. Use `->` to separate the left-hand side and right-hand side.
+2. Use `|` to define multiple production alternatives.
+3. Use `ε` to represent epsilon (empty string).
+4. Write each production on a separate line.
+5. Separate grammar symbols using spaces.
+6. The left-hand side of the first production is considered the start symbol.
+7. Ensure that all productions follow the CFG format.
 
 ## Technology Stack
 
-- React.js
-- JavaScript (ES6+)
-- CSS
-- React Hooks (`useState`)
+| Technology | Purpose |
+|---|---|
+| React.js | Frontend development |
+| JavaScript (ES6+) | Grammar parsing and set computation |
+| CSS | User interface and styling |
+| React Hooks (`useState`) | State management |
 
 ## Project Structure
 
@@ -83,7 +94,9 @@ FIRST-FOLLOW-Calculator/
 └── README.md
 ```
 
-## Installation and Setup
+## Installation & Setup
+
+Follow these steps to run the project locally.
 
 **1. Clone the repository**
 
@@ -109,29 +122,43 @@ npm install
 npm run dev
 ```
 
-Open the local URL displayed in your terminal to use the application.
+Open the local URL displayed in your terminal to access the application.
 
 ## How It Works
 
-1. Enter your CFG production rules in the input area.
-2. Click the Calculate button.
-3. The application parses the grammar productions.
-4. It calculates FIRST sets using grammar production rules.
-5. It calculates FOLLOW sets using FIRST and FOLLOW dependencies.
-6. The results are displayed separately for each non-terminal.
+1. Enter the Context-Free Grammar productions into the input area.
+2. Click the **Calculate** button.
+3. The application parses the entered grammar.
+4. FIRST sets are calculated for every non-terminal.
+5. FOLLOW sets are computed based on grammar rules and dependencies.
+6. The calculated results are displayed in a structured format.
 
-## Purpose
+## Learning Objectives
 
-The main objective of this project is to make Compiler Design concepts easier to understand and practice.
+This project demonstrates the practical implementation of important Compiler Design concepts, including:
 
-Instead of calculating FIRST and FOLLOW sets manually, students can enter grammar productions and get results instantly.
+- Context-Free Grammar (CFG) representation.
+- Grammar parsing and production handling.
+- FIRST set computation.
+- FOLLOW set computation.
+- Epsilon production handling.
+- Dependency-based set computation.
 
-This project is especially useful for students studying Compiler Design and Syntax Analysis.
+## Use Cases
+
+- Practicing Compiler Design concepts.
+- Understanding FIRST and FOLLOW set computation.
+- Verifying manually calculated grammar results.
+- Preparing for Compiler Design examinations and practical assignments.
+- Learning the fundamentals of syntax analysis.
 
 ## Author
 
 **Rajeev Kumar**
 
-B.Tech – Computer Science and Engineering
-
+B.Tech – Computer Science and Engineering  
 GIFT Autonomous, Bhubaneswar
+
+---
+
+**Built to make Compiler Design concepts easier to understand, practice, and implement.**
