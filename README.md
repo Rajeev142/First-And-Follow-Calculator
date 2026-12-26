@@ -221,7 +221,7 @@ Make sure the following tools are installed:
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/Rajeev142/First-And-Follow-Calculator.git
+git clone https://github.com/Rajeev14/First-And-Follow-Calculator.git
 ```
 
 ### 2. Navigate to the Project Directory
